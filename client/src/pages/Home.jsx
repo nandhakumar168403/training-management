@@ -1,7 +1,9 @@
+import Promo from '../components/Promo';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Users } from 'lucide-react';
 import api from '../services/api';
+import Achievements from '../components/Achievements';
 import TopNav from '../components/TopNav';
 
 export default function Home() {
@@ -45,24 +47,7 @@ export default function Home() {
     <>
       <TopNav />
       <main>
-        <section className="hero">
-          <div>
-            <span className="eyebrow">INDUSTRY-READY TRAINING PLATFORM</span>
-            <h1>Learn today.<br /><em>Build tomorrow.</em></h1>
-            <p>Practical training led by experienced developers. Learn Java, Python and MERN through structured topics, tasks and daily attendance.</p>
-            <div className="hero-actions">
-              <Link className="primary inline" to="/tasks">Explore Courses <ArrowRight size={17} /></Link>
-              <Link className="secondary" to="/attendance">Mark Attendance</Link>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <div className="code-window">
-              <div className="dots">● ● ●</div>
-              <code><span>const</span> future = <b>true</b>;<br /><span>learn</span>(skills);<br /><span>build</span>(projects);<br /><span>repeat</span>();</code>
-              <div className="progress"><div /><span>Learning progress · 88%</span></div>
-            </div>
-          </div>
-        </section>
+        <Achievements />
 
         {error && <div className="alert home-alert">{error}</div>}
 
@@ -130,6 +115,7 @@ export default function Home() {
             <div className="empty-state">No courses available yet.</div>
           )}
         </section>
+        <Promo />
       </main>
     </>
   );
