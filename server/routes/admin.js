@@ -8,6 +8,7 @@ import {
 } from '../models.js';
 import bcrypt from 'bcryptjs';
 import { randomInt } from 'node:crypto';
+import { mailReady, sendResetCode } from '../utils/mail.js';
 import { toCsv } from '../utils/csv.js';
 
 const r = Router();
@@ -216,7 +217,14 @@ r.post('/students/:id/reset-code', async (req, res) => {
     resetTries: 0
   });
   if (!s) return res.status(404).json({ message: 'Student not found' });
-  res.json({ code });
+  if (!mailReady()) return res.json({ code });
+  try {
+    await sendResetCode(s.email, s.name, code);
+  } catch (error) {
+    console.error(error.message);
+    return res.status(502).json({ message: 'Email could not be sent. Check the Brevo settings and Render logs.' });
+  }
+  res.json({ sent: true, email: s.email });
 });
 
 r.delete('/students/:id', async (req, res) => {
