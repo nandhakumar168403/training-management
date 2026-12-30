@@ -53,3 +53,20 @@ body,.hero,.auth-page{background:var(--cream)}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @media(max-width:1100px){.floaters{display:none}}
 @media(prefers-reduced-motion:reduce){.lamp,.floaters span,.register .auth-card{animation:none}}
+
+.photo-preview{display:flex;gap:14px;align-items:center}.photo-preview img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+.trainer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,370px));justify-content:center;gap:34px}
+.trainer-grid .trainer-card{position:relative;overflow:hidden;padding:38px 28px 30px;text-align:center;color:#f3ebdd;border:1px solid #d4af37;border-radius:26px;background:radial-gradient(circle at 50% 0,#0d5c58,#013230 55%,#011c1b);box-shadow:0 24px 50px #01323055,inset 0 0 0 6px #013230,inset 0 0 0 7px #d4af3766;transition:transform .35s,box-shadow .35s}
+.trainer-grid .trainer-card:hover{transform:translateY(-10px);box-shadow:0 34px 70px #01323077,0 0 30px #d4af3755,inset 0 0 0 6px #013230,inset 0 0 0 7px #d4af37}
+.trainer-card:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:40%;background:linear-gradient(100deg,transparent,#ffffff1f,transparent);transform:skewX(-18deg);transition:left .8s;pointer-events:none}
+.trainer-card:hover:after{left:130%}
+.trainer-grid .trainer-card>img,.trainer-grid .trainer-card>.avatar{width:190px;height:190px;margin:0 auto 20px;border-radius:50%;object-fit:cover;padding:6px;background:conic-gradient(#f1cd6b,#ff6a1f,#d4af37,#fff1b8,#f1cd6b);display:grid;place-items:center;font-size:48px;color:#013230;box-shadow:0 0 0 8px #d4af3722}
+.trainer-grid h3{margin:0;font:30px Georgia,serif;color:#fff8e8;letter-spacing:.5px}
+.trainer-grid .trainer-card>p{margin:8px 0 18px;color:#f1cd6b;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:2.5px}
+.trainer-exp{margin:0 0 18px;padding:12px;border-block:1px solid #d4af3766}.trainer-exp b{display:block;font:28px Georgia,serif;color:#f1cd6b}.trainer-exp span{font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:.75}
+.trainer-skills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}.trainer-skills span{padding:6px 13px;border:1px solid #d4af3788;border-radius:99px;font-size:12px;background:#ffffff0d}
+.trainer-grid .trainer-description{color:#e6dcc8;font-style:italic}
+.trainer-grid .trainer-contact a{color:#f1cd6b}
+@media(prefers-reduced-motion:reduce){.trainer-card:after{display:none}.trainer-grid .trainer-card{transition:none}}
+.trainer-contact{display:grid;gap:6px;margin-bottom:12px;font-size:13px;overflow-wrap:anywhere}
+.trainer-description{display:block;font-size:14px;line-height:1.6}

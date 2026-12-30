@@ -1,3 +1,4 @@
+import { PasswordReset } from '../models.js';
 import { Router } from 'express';
 import { requireAdmin } from '../middleware/auth.js';
 import {
@@ -6,9 +7,6 @@ import {
   Attendance,
   Course
 } from '../models.js';
-import bcrypt from 'bcryptjs';
-import { randomInt } from 'node:crypto';
-import { mailReady, sendResetCode } from '../utils/mail.js';
 import { toCsv } from '../utils/csv.js';
 
 const r = Router();
@@ -209,24 +207,6 @@ r.patch('/students/:id/trainer', async (req, res) => {
   res.json({ message: 'Trainer updated' });
 });
 
-r.post('/students/:id/reset-code', async (req, res) => {
-  const code = String(randomInt(100000, 1000000));
-  const s = await Student.findByIdAndUpdate(req.params.id, {
-    resetCodeHash: await bcrypt.hash(code, 10),
-    resetExpires: new Date(Date.now() + 30 * 60 * 1000),
-    resetTries: 0
-  });
-  if (!s) return res.status(404).json({ message: 'Student not found' });
-  if (!mailReady()) return res.json({ code });
-  try {
-    await sendResetCode(s.email, s.name, code);
-  } catch (error) {
-    console.error(error.message);
-    return res.status(502).json({ message: 'Email could not be sent. Check the Brevo settings and Render logs.' });
-  }
-  res.json({ sent: true, email: s.email });
-});
-
 r.delete('/students/:id', async (req, res) => {
   await Attendance.deleteMany({ studentId: req.params.id });
   await Student.findByIdAndDelete(req.params.id);
@@ -249,6 +229,16 @@ r.get('/monthly', async (req, res) => {
     attendanceDate: { $gte: new Date(Date.UTC(y, m - 1, 1)), $lt: new Date(Date.UTC(y, m, 1)) }
   }).sort({ attendanceDate: 1 }).lean();
   res.json({ page, pages, total, students: students.map((s) => ({ ...s, records: records.filter((a) => String(a.studentId) === String(s._id)) })) });
+});
+
+r.get('/password-resets', async (req, res) => {
+  const search = String(req.query.search || '').trim().slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const filter = search ? { email: { $regex: search, $options: 'i' } } : {};
+  const total = await PasswordReset.countDocuments(filter);
+  const pages = Math.max(1, Math.ceil(total / 10));
+  const page = Math.min(pages, Math.max(1, parseInt(req.query.page) || 1));
+  const items = await PasswordReset.find(filter).sort({ createdAt: -1 }).skip((page - 1) * 10).limit(10).lean();
+  res.json({ items, total, page, pages });
 });
 
 // Attendance

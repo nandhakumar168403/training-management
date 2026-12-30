@@ -72,10 +72,11 @@ export default function Home() {
                     )}
                     <h3>{name}</h3>
                     <p>{trainer.designation || 'Professional Trainer'}</p>
-                    <div className="trainer-meta">
-                      <span>{trainer.experience || 'Industry Expert'}</span>
-                      <span>{trainer.specialization || 'Software Development'}</span>
+                    {trainer.experience && <div className="trainer-exp"><b>{trainer.experience}</b><span>Experience</span></div>}
+                    <div className="trainer-skills">
+                      {(trainer.specialization || 'Software Development').split(/[,•|]+/).map((skill) => skill.trim()).filter(Boolean).map((skill, index) => <span key={index}>{skill}</span>)}
                     </div>
+                    {(trainer.email || trainer.phoneNumber) && <div className="trainer-contact">{trainer.email && <a href={`mailto:${trainer.email}`}>✉ {trainer.email}</a>}{trainer.phoneNumber && <a href={`tel:${trainer.phoneNumber}`}>☎ {trainer.phoneNumber}</a>}</div>}
                     {trainer.description && <small className="trainer-description">{trainer.description}</small>}
                   </article>
                 );
