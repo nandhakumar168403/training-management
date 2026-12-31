@@ -116,7 +116,7 @@ export default function Home() {
             <div className="empty-state">No courses available yet.</div>
           )}
         </section>
-        <Promo />
+        {/* <Promo /> */}
       </main>
     </>
   );
